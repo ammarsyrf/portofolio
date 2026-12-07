@@ -88,6 +88,35 @@
   flex: 0 0 380px;
 }
 
+/* Minimalist & Elegant Polish */
+.section-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line) 20%, var(--color-line) 80%, transparent);
+  margin: 0 auto;
+  max-width: var(--max-width-site);
+}
+
+.section-caption {
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-accent-bright);
+  opacity: 0.88;
+}
+
+.section-title {
+  letter-spacing: -0.025em;
+}
+
+.glass-card,
+.bento-card,
+.project-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 .service-icon {
   width: 40px;
   height: 40px;
