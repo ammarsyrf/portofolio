@@ -11,7 +11,7 @@
   --color-bg: #0C0E13;             /* Latar utama: graphite navy */
   --color-bg-alt: #12151D;         /* Latar panel/section alternatif */
   --color-bg-surface: #181C27;     /* Surface widget / input */
-  --color-glass-bg: rgba(255, 255, 255, 0.032); /* Kartu kaca */
+  --color-glass-bg: rgba(11, 15, 25, 0.94); /* Kartu kaca solid-transparan */
   --color-glass-border: rgba(206, 216, 236, 0.10); /* Border tipis kartu kaca */
   --color-glass-border-hover: rgba(126, 148, 255, 0.48);
 
