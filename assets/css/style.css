@@ -11,7 +11,7 @@
   --color-bg: #0C0E13;             /* Latar utama: graphite navy */
   --color-bg-alt: #12151D;         /* Latar panel/section alternatif */
   --color-bg-surface: #181C27;     /* Surface widget / input */
-  --color-glass-bg: rgba(11, 15, 25, 0.94); /* Kartu kaca solid-transparan */
+  --color-glass-bg: #0b0f19; /* Kartu solid gelap */
   --color-glass-border: rgba(206, 216, 236, 0.10); /* Border tipis kartu kaca */
   --color-glass-border-hover: rgba(126, 148, 255, 0.48);
 
@@ -117,9 +117,7 @@
 .about-card,
 .skill-category,
 .contact-card {
-  background: rgba(12, 16, 26, 0.92) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #0b0f19 !important;
 }
 
 /* 3D Animated Background Canvas (Black + Dark Blue + Light Blue) */
