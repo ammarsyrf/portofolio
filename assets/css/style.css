@@ -8627,3 +8627,88 @@ body::before {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
+
+/* ==========================================================================
+   Floating Sidebar Polish — Refined Glass Dock, Active Glow & Micro-motion
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .nav-pill-bar {
+    background: rgba(10, 14, 24, 0.96) !important;
+    border: 1px solid rgba(143, 216, 255, 0.14) !important;
+    border-radius: 20px !important;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.65),
+      0 0 28px rgba(56, 189, 248, 0.07),
+      inset 0 1px 0 rgba(143, 216, 255, 0.14) !important;
+  }
+
+  .site-header:hover .nav-pill-bar {
+    border-color: rgba(56, 189, 248, 0.3) !important;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.72),
+      0 0 34px rgba(56, 189, 248, 0.13),
+      inset 0 1px 0 rgba(143, 216, 255, 0.22) !important;
+  }
+
+  .nav-brand-pill {
+    border-bottom: 1px solid rgba(143, 216, 255, 0.1) !important;
+  }
+
+  .brand-short,
+  .brand-full {
+    background: linear-gradient(135deg, #8fd8ff 0%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-pill {
+    border-radius: 11px !important;
+    border: 1px solid transparent;
+    color: rgba(203, 213, 225, 0.78);
+  }
+
+  .nav-pill:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(143, 216, 255, 0.14);
+    color: #ffffff !important;
+  }
+
+  .nav-pill.active {
+    background: rgba(56, 189, 248, 0.14) !important;
+    border-color: rgba(56, 189, 248, 0.36) !important;
+    color: #8fd8ff !important;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-right-actions {
+    border-top: 1px solid rgba(143, 216, 255, 0.1) !important;
+  }
+
+  .nav-avatar-mini {
+    border: 1.5px solid rgba(56, 189, 248, 0.4) !important;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+  }
+
+  .nav-icon-btn:hover,
+  .btn-palette-trigger:hover {
+    background: rgba(56, 189, 248, 0.12) !important;
+    border-color: rgba(56, 189, 248, 0.28) !important;
+    color: #8fd8ff !important;
+  }
+
+  .nav-right-actions .btn-hire {
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  }
+
+  .nav-right-actions .btn-hire:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.45) !important;
+  }
+}
