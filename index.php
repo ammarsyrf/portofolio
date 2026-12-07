@@ -2063,7 +2063,7 @@ $hireStatus = get_hire_status($pdo);
   <footer class="site-footer">
     <div class="site-container footer-inner">
       <div>
-        &copy; <?= date('Y') ?> <?= e($profile['full_name']) ?> — Zenerie. Dark Glassmorphism Portfolio.
+        &copy; <?= date('Y') ?> <?= e($profile['full_name']) ?> — Zenerie || Zen.
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: center;">
         <a href="<?= BASE_URL ?>/links" class="footer-admin-link">Semua Tautan</a>
