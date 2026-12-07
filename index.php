@@ -2188,6 +2188,8 @@ $hireStatus = get_hire_status($pdo);
   <?php require_once __DIR__ . '/includes/command_palette.php'; ?>
 
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="<?= asset('js/bg-3d.js') ?>" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="<?= asset('js/scroll-effects.js') ?>" defer></script>
