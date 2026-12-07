@@ -1509,66 +1509,74 @@ $hireStatus = get_hire_status($pdo);
     <hr class="section-divider" />
 
     <!-- ====================================================================
-         SECTION 3.5: SERVICES (How I Can Help — Inspired by firmanrf.my.id)
+         SECTION 3.5: SERVICES (Editorial Numbered Scope List — Anti-Slop)
          ==================================================================== -->
     <section id="services" class="section-padding">
       <div class="site-container">
-        <div class="section-header">
-          <div class="section-caption">SERVICES</div>
-          <h2 class="section-title">How I can help.</h2>
-          <p class="section-lead" style="color: var(--color-text-dim); max-width: 680px; margin-top: 0.5rem; font-size: var(--text-sm); line-height: 1.6;">
-            Solusi end-to-end dari perancangan arsitektur sistem, pengembangan aplikasi web, hingga analisis data untuk kebutuhan bisnis maupun riset.
-          </p>
-        </div>
+        <div class="services-editorial-layout">
+          <div class="services-editorial-intro">
+            <div class="section-caption">Layanan</div>
+            <h2 class="section-title">Yang bisa saya kerjakan.</h2>
+            <p class="section-lead">
+              Fokus pada pekerjaan teknis yang konkret: aplikasi web produksi, struktur database, panel admin, sampai analisis data.
+            </p>
+          </div>
 
-        <div class="services-grid">
-          <article class="service-card glass-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3 class="service-title">Full-Stack Web Development</h3>
-            <p class="service-desc">Membangun aplikasi web modern yang responsif, cepat, dan terstruktur rapi menggunakan Laravel, PHP, Next.js, dan React.</p>
-          </article>
+          <div class="services-list" role="list">
+            <article class="service-row" role="listitem">
+              <span class="service-num">01</span>
+              <div class="service-body">
+                <h3 class="service-title">Full-Stack Web Development</h3>
+                <p class="service-desc">Pembuatan web app dari nol hingga deploy dengan PHP, Laravel, Next.js, dan React.</p>
+              </div>
+              <span class="service-meta">Laravel · Next.js</span>
+            </article>
 
-          <article class="service-card glass-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-            </div>
-            <h3 class="service-title">Backend &amp; API Architecture</h3>
-            <p class="service-desc">Perancangan database relasional (MySQL), REST API yang aman, autentikasi, serta optimasi query agar sistem stabil saat trafik meningkat.</p>
-          </article>
+            <article class="service-row" role="listitem">
+              <span class="service-num">02</span>
+              <div class="service-body">
+                <h3 class="service-title">Backend &amp; API</h3>
+                <p class="service-desc">Skema MySQL ternormalisasi, REST API, autentikasi, dan query tuning untuk trafik harian.</p>
+              </div>
+              <span class="service-meta">MySQL · REST</span>
+            </article>
 
-          <article class="service-card glass-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-            </div>
-            <h3 class="service-title">Dashboards &amp; Business Systems</h3>
-            <p class="service-desc">Pengembangan sistem informasi akademik, platform booking, dan admin panel custom dengan kontrol akses berbasis peran.</p>
-          </article>
+            <article class="service-row" role="listitem">
+              <span class="service-num">03</span>
+              <div class="service-body">
+                <h3 class="service-title">Sistem Bisnis &amp; Dashboard</h3>
+                <p class="service-desc">Platform booking, sistem akademik, dan admin panel internal dengan hak akses berbasis peran.</p>
+              </div>
+              <span class="service-meta">RBAC · Admin</span>
+            </article>
 
-          <article class="service-card glass-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            </div>
-            <h3 class="service-title">Data Analysis &amp; Classification</h3>
-            <p class="service-desc">Pengolahan dataset, pemodelan klasifikasi (seperti Algoritma C4.5), dan visualisasi metrik untuk membantu pengambilan keputusan.</p>
-          </article>
+            <article class="service-row" role="listitem">
+              <span class="service-num">04</span>
+              <div class="service-body">
+                <h3 class="service-title">Analisis &amp; Klasifikasi Data</h3>
+                <p class="service-desc">Pembersihan dataset, pemodelan klasifikasi (C4.5), dan laporan metrik untuk keputusan operasional.</p>
+              </div>
+              <span class="service-meta">Python · C4.5</span>
+            </article>
 
-          <article class="service-card glass-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg>
-            </div>
-            <h3 class="service-title">Performance &amp; SEO</h3>
-            <p class="service-desc">Optimasi Core Web Vitals, struktur semantik HTML, metadata SEO, serta caching agar halaman dimuat cepat dan mudah ditemukan.</p>
-          </article>
+            <article class="service-row" role="listitem">
+              <span class="service-num">05</span>
+              <div class="service-body">
+                <h3 class="service-title">Performa &amp; SEO Teknis</h3>
+                <p class="service-desc">Perbaikan kecepatan muat halaman, struktur HTML semantik, metadata, dan caching server.</p>
+              </div>
+              <span class="service-meta">CWV · Cache</span>
+            </article>
 
-          <article class="service-card glass-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3 class="service-title">Maintenance &amp; Support</h3>
-            <p class="service-desc">Audit keamanan, perbaikan bug, pembaruan dependensi, dan pemeliharaan server Linux/Docker untuk menjaga keandalan sistem.</p>
-          </article>
+            <article class="service-row" role="listitem">
+              <span class="service-num">06</span>
+              <div class="service-body">
+                <h3 class="service-title">Pemeliharaan Server</h3>
+                <p class="service-desc">Perbaikan bug, pembaruan dependensi, serta pengelolaan VPS Linux, Nginx, dan Docker.</p>
+              </div>
+              <span class="service-meta">Linux · Docker</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>

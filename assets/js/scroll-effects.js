@@ -1,6 +1,6 @@
 /**
- * GSAP ScrollTrigger Effects — Parallax Hero, Staggered Reveals, Sequential Services Highlight
- * Respects prefers-reduced-motion and never leaves elements stuck at opacity: 0.
+ * GSAP ScrollTrigger — Restrained Parallax & Editorial Stagger
+ * Respects prefers-reduced-motion and clears inline props after reveal.
  */
 (function () {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
@@ -11,12 +11,11 @@
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // 1. Hero Parallax: latar bergerak lebih lambat saat di-scroll
       const heroSection = document.querySelector('#hero');
       const heroFrame = document.querySelector('#hero .bento-frame');
       if (heroSection && heroFrame) {
         gsap.to(heroFrame, {
-          y: 40,
+          y: 28,
           ease: 'none',
           scrollTrigger: {
             trigger: heroSection,
@@ -27,62 +26,50 @@
         });
       }
 
-      // 2. Section Headers Reveal
-      gsap.utils.toArray('.section-header').forEach((header) => {
+      gsap.utils.toArray('.section-header, .services-editorial-intro').forEach((header) => {
         gsap.from(header, {
-          y: 22,
+          y: 18,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.55,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: header,
-            start: 'top 85%',
+            start: 'top 86%',
             once: true,
           },
         });
       });
 
-      // 3. Services: stagger reveal + sequential active highlight on scroll
-      const serviceCards = gsap.utils.toArray('#services .service-card');
-      if (serviceCards.length) {
-        gsap.from(serviceCards, {
-          y: 26,
+      const serviceRows = gsap.utils.toArray('#services .service-row');
+      if (serviceRows.length) {
+        gsap.from(serviceRows, {
+          y: 16,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.08,
+          duration: 0.45,
+          stagger: 0.06,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: '#services .services-grid',
-            start: 'top 82%',
+            trigger: '#services .services-list',
+            start: 'top 84%',
             once: true,
           },
         });
-
-        serviceCards.forEach((card) => {
-          ScrollTrigger.create({
-            trigger: card,
-            start: 'top 65%',
-            end: 'bottom 35%',
-            toggleClass: 'is-active',
-          });
-        });
       }
 
-      // 4. Projects: stagger reveal on scroll
       const projectCards = gsap.utils.toArray('#projects .project-card');
       if (projectCards.length) {
         gsap.from(projectCards, {
-          y: 28,
+          y: 20,
           opacity: 0,
-          duration: 0.55,
-          stagger: 0.09,
+          duration: 0.5,
+          stagger: 0.07,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '#projects .projects-grid',
-            start: 'top 82%',
+            start: 'top 84%',
             once: true,
           },
         });

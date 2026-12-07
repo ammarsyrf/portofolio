@@ -1,6 +1,6 @@
 /**
- * 3D Animated Background (Three.js) — Light Blue, Dark Blue & Black
- * Fixed behind all content, pointer-events: none, respects prefers-reduced-motion.
+ * Restrained 3D Depth Field (Three.js) — Black, Dark Blue & Light Blue
+ * No cliché giant spinning wireframe orb; subtle 3D depth particles with gentle mouse/scroll parallax.
  */
 (function () {
   if (typeof THREE === 'undefined') return;
@@ -12,39 +12,27 @@
     document.body.prepend(canvas);
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.z = 18;
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 22;
 
-    // 3D Wireframe Icosahedron (Dark Blue & Light Blue)
-    const geo = new THREE.IcosahedronGeometry(6.5, 1);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.14,
-    });
-    const mesh = new THREE.Mesh(geo, wireMat);
-    mesh.position.set(4, 0, -2);
-    scene.add(mesh);
-
-    // 3D Floating Particles (Light Blue & Dark Blue)
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 90 : 180;
+    const count = isMobile ? 70 : 140;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const cLight = new THREE.Color(0x38bdf8); // biru muda
-    const cDark = new THREE.Color(0x1d4ed8);  // biru tua
+
+    const cLightBlue = new THREE.Color(0x38bdf8); // biru muda
+    const cDarkBlue = new THREE.Color(0x1e3a8a);  // biru tua
 
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 42;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 28;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
+      positions[i * 3] = (Math.random() - 0.5) * 48;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 32;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 24;
 
-      const c = Math.random() > 0.45 ? cLight : cDark;
+      const c = Math.random() > 0.6 ? cLightBlue : cDarkBlue;
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;
@@ -55,15 +43,24 @@
     pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const pMat = new THREE.PointsMaterial({
-      size: 0.14,
+      size: 0.11,
       vertexColors: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.55,
     });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
+    const field = new THREE.Points(pGeo, pMat);
+    scene.add(field);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let targetX = 0;
+    let targetY = 0;
+
+    if (!reducedMotion && !isMobile) {
+      window.addEventListener('pointermove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+      }, { passive: true });
+    }
 
     function renderFrame() {
       renderer.render(scene, camera);
@@ -72,13 +69,13 @@
     if (reducedMotion) {
       renderFrame();
     } else {
-      let animId;
       function animate() {
-        animId = requestAnimationFrame(animate);
-        mesh.rotation.x += 0.0012;
-        mesh.rotation.y += 0.0018;
-        particles.rotation.y += 0.0005;
-        particles.rotation.x += 0.0002;
+        requestAnimationFrame(animate);
+        field.rotation.y += 0.00035;
+        field.rotation.x += 0.00012;
+        camera.position.x += (targetX - camera.position.x) * 0.03;
+        camera.position.y += (-targetY - camera.position.y) * 0.03;
+        camera.lookAt(0, 0, 0);
         renderFrame();
       }
       animate();
